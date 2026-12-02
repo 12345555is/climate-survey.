@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שאלון אקלים חינוכי</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .anon-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .q-header {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .likert-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .choice-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .choice-btn:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .submit-box {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .done-card {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius);
+    }
+
+    .done-card h2 {
+      margin: 0 0 8px;
+      color: var(--success);
+    }
+
+    .done-card p {
+      margin: 0;
+      color: #166534;
+    }
+
+    /* Modal PIN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.2rem;
+      text-align: center;
+      letter-spacing: 6px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secondary, .btn-primary-sm {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .btn-primary-sm {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Admin Panel */
+    #adminPanel {
+      display: none;
+    }
+
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .stat-row {
+      margin-top: 10px;
+    }
+
+    .bar-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+      font-size: 0.88rem;
+    }
+
+    .bar-label {
+      width: 170px;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    .bar-bg {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .bar-pct {
+      width: 68px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand-row">
+        <div id="brandLogo" class="logo" title="שאלון אקלים חינוכי">
+          <span class="logo-badge">אקלים</span>
+          <span>שאלון אקלים חינוכי</span>
+        </div>
+        <span class="anon-pill">אנונימי לחלוטין</span>
+      </div>
+      <div id="progressSection">
+        <div class="progress-meta">
+          <span id="progressText">0 מתוך 10 שאלות נענו</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- טופס משיבים -->
+    <main id="surveyView">
+      <div class="card">
+        <h1 style="margin:0 0 6px; font-size:1.3rem;">בדיקת עמדות בני נוער על מערכת החינוך וקצב הלמידה</h1>
+        <p style="margin:0; color:var(--muted); font-size:0.95rem;">
+          השאלון קצר, אנונימי לחלוטין ונועד לאסוף נתונים כמותיים אמיתיים. אין תשובות נכונות או לא נכונות.
+        </p>
+      </div>
+
+      <div id="questionsContainer"></div>
+
+      <div class="submit-box">
+        <div id="errorMsg" class="error-msg"></div>
+        <button id="submitBtn" class="submit-btn" type="button">שלח תשובות</button>
+      </div>
+    </main>
+
+    <!-- מסך סיום למשיב -->
+    <section id="thankYouView" class="done-card" style="display:none;">
+      <h2>תודה רבה! תשובתך נקלטה בהצלחה</h2>
+      <p>הנתונים נשמרו באופן אנונימי. אפשר לסגור את החלון.</p>
+    </section>
+
+    <!-- פאנל נתונים למנהל בלבד -->
+    <section id="adminPanel" class="card">
+      <div class="admin-header">
+        <h2 style="margin:0;">פאנל נתונים וניתוח תוצאות</h2>
+        <button id="exitAdminBtn" class="btn-secondary" type="button">יציאה ממצב מנהל</button>
+      </div>
+
+      <div class="toolbar">
+        <select id="groupFilter">
+          <option value="ALL">כל המסגרות</option>
+          <option value="חטיבת ביניים (ז'–ט')">חטיבת ביניים (ז'–ט')</option>
+          <option value="תיכון (י'–י״ב)">תיכון (י'–י"ב)</option>
+          <option value="אחרי תיכון">אחרי תיכון</option>
+        </select>
+        <button id="refreshBtn" class="btn-secondary" type="button">רענן נתונים</button>
+        <button id="exportCsvBtn" class="btn-secondary" type="button">הורדת CSV</button>
+        <button id="copySummaryBtn" class="btn-primary-sm" type="button">העתקת סיכום</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">סה"כ משיבים</div>
+          <div id="kpiCount" class="kpi-val">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ממוצע דירוגים (1–5)</div>
+          <div id="kpiAvg" class="kpi-val">0.00</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">תמיכה במודל החדש</div>
+          <div id="kpiSupport" class="kpi-val">0%</div>
+        </div>
+      </div>
+
+      <div id="statsContainer"></div>
+    </section>
+  </div>
+
+  <!-- חלון קוד סודי -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>קוד גישה</h3>
+      <p style="margin:0; color:var(--muted); font-size:0.88rem;">הזן קוד גישה לפתיחת הנתונים.</p>
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="10" placeholder="••••" />
+      <div id="pinError" class="error-msg" style="margin-bottom:8px;"></div>
+      <div class="modal-actions">
+        <button id="cancelPinBtn" class="btn-secondary" type="button">ביטול</button>
+        <button id="confirmPinBtn" class="btn-primary-sm" type="button">אישור</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://cjaaszhydwjjkihhjykl.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_QBydObW7LYTi91y0ZYVeEg_8katgaCZ";
+    const TABLE_NAME = "survey_responses";
+
+    const ADMIN_PIN = "0507";
+    const STORAGE_LOCK_KEY = "school_climate_survey_submitted_v1";
+
+    const QUESTIONS = [
+      {
+        id: "q1_frame",
+        type: "choice",
+        title: "באיזו מסגרת את/ה נמצא/ת כיום?",
+        options: ["חטיבת ביניים (ז'–ט')", "תיכון (י'–י״ב)", "אחרי תיכון"]
+      },
+      {
+        id: "q2_finance",
+        type: "likert",
+        title: "עד כמה בית הספר נותן לך כיום כלים פרקטיים להתנהלות כלכלית (חיסכון, השקעות, הבנת מערכת הבנקאות וזכויות בעבודה)?"
+      },
+      {
+        id: "q3_trips",
+        type: "likert",
+        title: "עד כמה הטיולים השנתיים בבית הספר מרגישים לך חווייתיים, רלוונטיים וכאלה שבאמת מלמדים ידע ותרבות לעומק?"
+      },
+      {
+        id: "q4_english",
+        type: "likert",
+        title: "עד כמה שיעורי האנגלית מכינים אותך לדבר ולהשתמש בשפה בחיים האמיתיים (ולא רק לעבור מבחנים)?"
+      },
+      {
+        id: "q5_fitness",
+        type: "likert",
+        title: "עד כמה מסגרת הספורט בבית הספר מעודדת אותך באמת לכושר, תנועה ואורח חיים בריא?"
+      },
+      {
+        id: "q6_social",
+        type: "likert",
+        title: "עד כמה בית הספר משקיע ביצירת גיבוש חברתי אמיתי ואווירה של \"כולם בשביל אחד\" בין התלמידים?"
+      },
+      {
+        id: "q7_community",
+        type: "likert",
+        title: "עד כמה בית הספר מחבר אותך לעשייה משמעותית בשטח (כמו התנדבות בחקלאות, סיוע לקשישים או פרויקטים קהילתיים)?"
+      },
+      {
+        id: "q8_focus",
+        type: "choice",
+        title: "איך נראית רמת הריכוז והאנרגיה שלך לאורך שבוע לימודים רגיל?",
+        options: [
+          "מרוכז/ת לאורך כל השבוע",
+          "מתחיל/ה טוב ונשחק/ת לקראת סוף השבוע",
+          "מרגיש/ה עומס מתמשך שמפריע ללמוד",
+          "כמעט ללא עומס"
+        ]
+      },
+      {
+        id: "q9_rhythm",
+        type: "choice",
+        title: "בהנחה שהמוח זקוק למנוחה כדי לקבע זיכרון בלי להישחק, איזה מבנה לימודים היה עוזר לך לקלוט ולזכור הכי טוב?",
+        options: [
+          "המבנה הרגיל של 5–6 ימי לימוד כל שבוע",
+          "שבוע למידה אינטנסיבי וחווייתי ולאחריו שבוע חופש",
+          "יום לימודים ויום חופש לסירוגין",
+          "אחר"
+        ]
+      },
+      {
+        id: "q10_model",
+        type: "choice",
+        title: "אם היה נפתח בית ספר שבו במקום שיעורים פרונטליים רגילים היו ימים ייעודיים – יום חינוך פיננסי, יום אנגלית מעשית והצגות, יום ספורט, יום גיבוש חברתי, יום התנדבות וטיולים לימודיים משמעותיים (כולל בחו\"ל) במתכונת של שבוע למידה ושבוע חופש – עד כמה היית רוצה ללמוד בו?",
+        options: [
+          "חד משמעית כן",
+          "כנראה שכן",
+          "לא בטוח/ה",
+          "מעדיף/ה את בית הספר הרגיל"
+        ]
+      }
+    ];
+
+    const answers = {};
+    let allResponsesCache = [];
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const progressText = document.getElementById("progressText");
+    const progressPct = document.getElementById("progressPct");
+    const progressFill = document.getElementById("progressFill");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const surveyView = document.getElementById("surveyView");
+    const thankYouView = document.getElementById("thankYouView");
+    const progressSection = document.getElementById("progressSection");
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const header = document.createElement("div");
+        header.className = "q-header";
+        header.innerHTML = `<span class="q-num">שאלה ${idx + 1}</span><p class="q-title">${q.title}</p>`;
+        card.appendChild(header);
+
+        if (q.type === "likert") {
+          const labels = document.createElement("div");
+          labels.className = "scale-labels";
+          labels.innerHTML = "<span>1 – בכלל לא</span><span>5 – במידה רבה מאוד</span>";
+          card.appendChild(labels);
+
+          const grid = document.createElement("div");
+          grid.className = "likert-grid";
+
+          for (let val = 1; val <= 5; val++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn" + (answers[q.id] === val ? " selected" : "");
+            btn.textContent = String(val);
+            btn.addEventListener("click", () => {
+              answers[q.id] = val;
+              updateProgress();
+              renderQuestions();
+            });
+            grid.appendChild(btn);
+          }
+          card.appendChild(grid);
+        } else {
+          const list = document.createElement("div");
+          list.className = "options-list";
+
+          q.options.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn" + (answers[q.id] === opt ? " selected" : "");
+            btn.textContent = opt;
+            btn.addEventListener("click", () => {
+              answers[q.id] = opt;
+              updateProgress();
+              renderQuestions();
+            });
+            list.appendChild(btn);
+          });
+          card.appendChild(list);
+        }
+
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    function updateProgress() {
+      const answeredCount = QUESTIONS.filter((q) => answers[q.id] !== undefined).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      progressText.textContent = `${answeredCount} מתוך ${QUESTIONS.length} שאלות נענו`;
+      progressPct.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function checkAlreadySubmitted() {
+      if (localStorage.getItem(STORAGE_LOCK_KEY) === "1") {
+        surveyView.style.display = "none";
+        thankYouView.style.display = "block";
+        progressSection.style.display = "none";
+      }
+    }
+
+    submitBtn.addEventListener("click", async () => {
+      errorMsg.textContent = "";
+      const missing = QUESTIONS.filter((q) => answers[q.id] === undefined);
+      if (missing.length > 0) {
+        errorMsg.textContent = `נא לענות על כל השאלות (נותרו ${missing.length} שאלות).`;
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "שולח...";
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(answers)
+        });
+
+        if (!res.ok) {
+          throw new Error("Insert failed");
+        }
+
+        localStorage.setItem(STORAGE_LOCK_KEY, "1");
+        surveyView.style.display = "none";
+        thankYouView.style.display = "block";
+        progressSection.style.display = "none";
+      } catch (err) {
+        errorMsg.textContent = "אירעה שגיאה בשליחת התשובות. נסה שוב.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "שלח תשובות";
+      }
+    });
+
+    // כניסה סודית בלחיצה כפולה על הלוגו (עובד גם במחשב וגם בהקשה כפולה במובייל)
+    const brandLogo = document.getElementById("brandLogo");
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const cancelPinBtn = document.getElementById("cancelPinBtn");
+    const confirmPinBtn = document.getElementById("confirmPinBtn");
+    const adminPanel = document.getElementById("adminPanel");
+    const exitAdminBtn = document.getElementById("exitAdminBtn");
+    const groupFilter = document.getElementById("groupFilter");
+    const statsContainer = document.getElementById("statsContainer");
+
+    function triggerPinModal() {
+      pinInput.value = "";
+      pinError.textContent = "";
+      pinModal.classList.add("open");
+      setTimeout(() => pinInput.focus(), 50);
+    }
+
+    brandLogo.addEventListener("dblclick", triggerPinModal);
+
+    let lastTap = 0;
+    brandLogo.addEventListener("touchend", (e) => {
+      const now = Date.now();
+      if (now - lastTap < 350) {
+        e.preventDefault();
+        triggerPinModal();
+      }
+      lastTap = now;
+    });
+
+    cancelPinBtn.addEventListener("click", () => {
+      pinModal.classList.remove("open");
+    });
+
+    async function openAdminIfValid() {
+      if (pinInput.value.trim() !== ADMIN_PIN) {
+        pinError.textContent = "קוד שגוי";
+        return;
+      }
+      pinModal.classList.remove("open");
+      surveyView.style.display = "none";
+      thankYouView.style.display = "none";
+      progressSection.style.display = "none";
+      adminPanel.style.display = "block";
+      await loadAndRenderStats();
+    }
+
+    confirmPinBtn.addEventListener("click", openAdminIfValid);
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") openAdminIfValid();
+    });
+
+    exitAdminBtn.addEventListener("click", () => {
+      adminPanel.style.display = "none";
+      if (localStorage.getItem(STORAGE_LOCK_KEY) === "1") {
+        thankYouView.style.display = "block";
+      } else {
+        surveyView.style.display = "block";
+        progressSection.style.display = "block";
+      }
+    });
+
+    async function loadAndRenderStats() {
+      statsContainer.innerHTML = `<p style="color:var(--muted);">טוען נתונים...</p>`;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&order=created_at.desc`, {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error("Fetch failed");
+        allResponsesCache = await res.json();
+        renderFilteredStats();
+      } catch (e) {
+        statsContainer.innerHTML = `<p style="color:var(--danger);">שגיאה בטעינת הנתונים. נסה לרענן.</p>`;
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", loadAndRenderStats);
+
+    function getFilteredRows() {
+      const selectedGroup = groupFilter.value;
+      if (selectedGroup === "ALL") return allResponsesCache;
+      return allResponsesCache.filter((r) => r.q1_frame === selectedGroup);
+    }
+
+    function renderFilteredStats() {
+      const rows = getFilteredRows();
+      const total = rows.length;
+      document.getElementById("kpiCount").textContent = String(total);
+
+      const likertQs = QUESTIONS.filter((q) => q.type === "likert");
+      let sumAll = 0;
+      let countAll = 0;
+
+      rows.forEach((r) => {
+        likertQs.forEach((q) => {
+          if (typeof r[q.id] === "number") {
+            sumAll += r[q.id];
+            countAll++;
+          }
+        });
+      });
+
+      const overallAvg = countAll ? (sumAll / countAll).toFixed(2) : "0.00";
+      document.getElementById("kpiAvg").textContent = overallAvg;
+
+      const supportCount = rows.filter(
+        (r) => r.q10_model === "חד משמעית כן" || r.q10_model === "כנראה שכן"
+      ).length;
+      const supportPct = total ? Math.round((supportCount / total) * 100) : 0;
+      document.getElementById("kpiSupport").textContent = `${supportPct}%`;
+
+      statsContainer.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const box = document.createElement("div");
+        box.className = "card";
+        box.style.marginBottom = "12px";
+
+        let html = `<div style="font-weight:700; margin-bottom:8px;">${idx + 1}. ${q.title}</div>`;
+
+        if (q.type === "likert") {
+          const vals = rows.map((r) => r[q.id]).filter((v) => typeof v === "number");
+          const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2) : "0.00";
+          html += `<div style="color:var(--primary-dark); font-weight:700; margin-bottom:8px;">ממוצע: ${avg} / 5 (${vals.length} משיבים)</div>`;
+
+          for (let score = 5; score >= 1; score--) {
+            const c = vals.filter((v) => v === score).length;
+            const pct = vals.length ? Math.round((c / vals.length) * 100) : 0;
+            html += `
+              <div class="bar-line">
+                <span class="bar-label">דירוג ${score}</span>
+                <div class="bar-bg"><div class="bar-fg" style="width:${pct}%"></div></div>
+                <span class="bar-pct">${pct}% (${c})</span>
+              </div>`;
+          }
+        } else {
+          const valid = rows.map((r) => r[q.id]).filter(Boolean);
+          q.options.forEach((opt) => {
+            const c = valid.filter((v) => v === opt).length;
+            const pct = valid.length ? Math.round((c / valid.length) * 100) : 0;
+            html += `
+              <div class="bar-line">
+                <span class="bar-label">${opt}</span>
+                <div class="bar-bg"><div class="bar-fg" style="width:${pct}%"></div></div>
+                <span class="bar-pct">${pct}% (${c})</span>
+              </div>`;
+          });
+        }
+
+        box.innerHTML = html;
+        statsContainer.appendChild(box);
+      });
+    }
+
+    groupFilter.addEventListener("change", renderFilteredStats);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = getFilteredRows();
+      if (!rows.length) return;
+      const headers = QUESTIONS.map((q) => q.id);
+      const csvLines = [
+        headers.join(","),
+        ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "climate_survey_results.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const rows = getFilteredRows();
+      const total = rows.length;
+      const avgText = document.getElementById("kpiAvg").textContent;
+      const supportText = document.getElementById("kpiSupport").textContent;
+      const txt = `סיכום שאלון אקלים חינוכי (N=${total}): ממוצע כללי ${avgText}/5 | תמיכה במודל החדש: ${supportText}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        alert("הסיכום הועתק ללוח");
+      } catch (_) {}
+    });
+
+    renderQuestions();
+    updateProgress();
+    checkAlreadySubmitted();
+  </script>
+</body>
+</html>
